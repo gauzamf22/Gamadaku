@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>GAMADAKU — PIONIR UGM 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ugm-blue: #003087;
+  --ugm-blue-light: #1a4fa0;
+  --ugm-gold: #C8942A;
+  --ugm-gold-light: #f0b840;
+  --green: #10B981;
+  --purple: #7C3AED;
+  --red: #EF4444;
+  --amber: #F59E0B;
+  --bg: #F0F4F8;
+  --surface: #FFFFFF;
+  --border: #E2E8F0;
+  --text: #1E293B;
+  --text-muted: #64748B;
+  --text-light: #94A3B8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* DEVICE FRAME */
+.device {
+  width: 390px;
+  min-height: 844px;
+  background: #0F172A;
+  border-radius: 50px;
+  padding: 14px;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.08), inset 0 0 0 1px rgba(255,255,255,0.04);
+  position: relative;
+}
+
+.device-notch {
+  width: 120px;
+  height: 34px;
+  background: #0F172A;
+  border-radius: 0 0 22px 22px;
+  margin: 0 auto 0;
+  position: relative;
+  z-index: 10;
+}
+
+.screen {
+  background: var(--bg);
+  border-radius: 40px;
+  overflow: hidden;
+  height: 812px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* STATUS BAR */
+.status-bar {
+  background: var(--ugm-blue);
+  padding: 10px 20px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+.status-bar .time { font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; color: white; }
+.status-bar .icons { font-size: 12px; color: rgba(255,255,255,0.9); display: flex; gap: 6px; align-items: center; }
+
+/* PAGES */
+.page { display: none; flex-direction: column; flex: 1; overflow: hidden; }
+.page.active { display: flex; }
+
+/* SCROLLABLE CONTENT */
+.scroll-content { flex: 1; overflow-y: auto; overflow-x: hidden; }
+.scroll-content::-webkit-scrollbar { display: none; }
+
+/* ── HOME PAGE ── */
+.home-hero {
+  background: linear-gradient(160deg, var(--ugm-blue) 0%, #1a4fa0 60%, #2563EB 100%);
+  padding: 20px 20px 32px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.home-hero::before {
+  content: '';
+  position: absolute;
+  right: -40px; top: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.home-hero::after {
+  content: '';
+  position: absolute;
+  right: 20px; bottom: -60px;
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+}
+.hero-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+.hero-greeting { color: rgba(255,255,255,0.75); font-size: 13px; font-weight: 500; }
+.hero-name { color: white; font-size: 22px; font-weight: 800; margin-top: 2px; letter-spacing: -0.5px; }
+.hero-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--ugm-gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 800; color: white;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 6px 14px;
+  color: white; font-size: 12px; font-weight: 600;
+}
+
+.home-body { padding: 16px; }
+
+.section-title {
+  font-size: 11px; font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+/* HEALTH ALERT */
+.health-alert {
+  background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+  border: 1.5px solid #A7F3D0;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+.health-alert.warn {
+  background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+  border-color: #FDE68A;
+}
+.alert-icon { font-size: 24px; flex-shrink: 0; }
+.alert-text h4 { font-size: 13px; font-weight: 700; color: var(--text); }
+.alert-text p { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.alert-arrow { margin-left: auto; color: var(--text-muted); font-size: 18px; flex-shrink: 0; }
+
+/* MENU GRID */
+.menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.menu-card {
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 16px 14px;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.menu-card:active { transform: scale(0.97); }
+.menu-icon {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.menu-card h4 { font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.3; }
+.menu-card p { font-size: 10px; color: var(--text-muted); margin-top: 3px; }
+
+/* RUNDOWN CARD */
+.rundown-card {
+  background: var(--surface);
+  border-radius: 18px;
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.rundown-header {
+  padding: 14px 16px 10px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+.rundown-header h3 { font-size: 13px; font-weight: 700; color: var(--text); }
+.rundown-see-all { font-size: 11px; color: var(--ugm-blue); font-weight: 600; cursor: pointer; }
+.rundown-item {
+  padding: 10px 16px;
+  display: flex; align-items: flex-start; gap: 10px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.rundown-item:last-child { border-bottom: none; }
+.rundown-item:hover { background: var(--bg); }
+.rundown-time {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; font-weight: 700;
+  color: var(--ugm-blue);
+  min-width: 42px; margin-top: 1px;
+}
+.rundown-info h5 { font-size: 12px; font-weight: 600; color: var(--text); }
+.rundown-info p { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+.rundown-item.now {
+  background: linear-gradient(135deg, var(--ugm-blue), var(--ugm-blue-light));
+}
+.rundown-item.now .rundown-time { color: rgba(255,255,255,0.8); }
+.rundown-item.now .rundown-info h5 { color: white; }
+.rundown-item.now .rundown-info p { color: rgba(255,255,255,0.7); }
+.now-badge {
+  margin-left: auto;
+  background: rgba(255,255,255,0.2);
+  color: white; font-size: 9px; font-weight: 700;
+  padding: 2px 8px; border-radius: 10px;
+  flex-shrink: 0; align-self: center;
+}
+
+/* ── SCREENING PAGE ── */
+.page-header {
+  padding: 18px 20px;
+  display: flex; align-items: center; gap: 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.back-btn {
+  width: 36px; height: 36px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 16px;
+  transition: all 0.15s;
+}
+.back-btn:active { transform: scale(0.95); }
+.page-title { font-size: 17px; font-weight: 800; color: var(--text); }
+.page-subtitle { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+
+.screening-hero {
+  background: linear-gradient(135deg, var(--green), #059669);
+  padding: 20px;
+  margin: 12px;
+  border-radius: 20px;
+  display: flex; align-items: center; gap: 14px;
+  flex-shrink: 0;
+}
+.screening-hero-icon { font-size: 36px; }
+.screening-hero h3 { font-size: 15px; font-weight: 800; color: white; }
+.screening-hero p { font-size: 11px; color: rgba(255,255,255,0.85); margin-top: 3px; }
+
+.form-section { padding: 0 16px 16px; }
+.form-group { margin-bottom: 16px; }
+.form-label {
+  font-size: 11px; font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 8px; display: block;
+}
+
+.temp-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex; align-items: center; gap: 14px;
+}
+.temp-value { font-family: 'Space Mono', monospace; font-size: 32px; font-weight: 700; color: var(--green); }
+.temp-status { font-size: 12px; font-weight: 700; color: var(--green); }
+.temp-hint { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+.temp-controls { margin-left: auto; display: flex; flex-direction: column; gap: 6px; }
+.temp-btn {
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; cursor: pointer; font-weight: 700;
+  transition: all 0.15s;
+}
+.temp-btn:active { background: var(--ugm-blue); color: white; transform: scale(0.95); }
+
+.chips-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 11px; font-weight: 600;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.chip.active { background: #EEF2FF; border-color: var(--ugm-blue); color: var(--ugm-blue); }
+.chip:active { transform: scale(0.96); }
+
+.gugus-select {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 13px; font-weight: 600;
+  color: var(--text);
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer;
+}
+
+.submit-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--green), #059669);
+  color: white; border: none;
+  border-radius: 16px;
+  padding: 15px;
+  font-size: 14px; font-weight: 800;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 15px rgba(16,185,129,0.35);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.submit-btn:active { transform: scale(0.98); }
+.submit-btn.blue { background: linear-gradient(135deg, var(--ugm-blue), var(--ugm-blue-light)); box-shadow: 0 4px 15px rgba(0,48,135,0.35); }
+.submit-btn.gold { background: linear-gradient(135deg, var(--ugm-gold), #b07a1a); box-shadow: 0 4px 15px rgba(200,148,42,0.35); }
+
+/* SUCCESS STATE */
+.success-card {
+  background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+  border: 2px solid #6EE7B7;
+  border-radius: 20px;
+  padding: 24px;
+  text-align: center;
+  margin: 16px;
+  display: none;
+}
+.success-card.show { display: block; }
+.success-card .s-icon { font-size: 48px; margin-bottom: 12px; }
+.success-card h3 { font-size: 18px; font-weight: 800; color: #065F46; }
+.success-card p { font-size: 12px; color: #047857; margin-top: 6px; line-height: 1.6; }
+
+/* ── GAMES PAGE ── */
+.games-hero {
+  background: linear-gradient(135deg, var(--purple), #5B21B6);
+  padding: 20px;
+  flex-shrink: 0;
+}
+.games-hero h2 { font-size: 22px; font-weight: 800; color: white; letter-spacing: -0.5px; }
+.games-hero p { font-size: 12px; color: rgba(255,255,255,0.8); margin-top: 4px; }
+
+.xp-bar-wrap {
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  height: 8px;
+  margin-top: 14px;
+  overflow: hidden;
+}
+.xp-bar { height: 100%; background: var(--ugm-gold-light); border-radius: 10px; width: 35%; transition: width 0.5s ease; }
+.xp-label { display: flex; justify-content: space-between; margin-top: 6px; }
+.xp-label span { font-size: 10px; color: rgba(255,255,255,0.7); font-weight: 600; }
+.xp-label strong { font-size: 10px; color: white; font-family: 'Space Mono', monospace; }
+
+.games-body { padding: 16px; }
+.game-card {
+  background: var(--surface);
+  border-radius: 18px;
+  border: 1.5px solid var(--border);
+  padding: 14px;
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.game-card:active { transform: scale(0.98); }
+.game-icon {
+  width: 52px; height: 52px;
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; flex-shrink: 0;
+}
+.game-info { flex: 1; }
+.game-info h4 { font-size: 13px; font-weight: 700; color: var(--text); }
+.game-info p { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+.game-progress { margin-top: 6px; }
+.prog-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 2px; transition: width 0.5s; }
+.prog-label { font-size: 9px; color: var(--text-muted); margin-top: 3px; }
+.game-pts { text-align: right; flex-shrink: 0; }
+.pts-val { font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; color: var(--ugm-gold); }
+.pts-label { font-size: 9px; color: var(--text-muted); }
+.done-badge { background: #ECFDF5; color: var(--green); border-radius: 10px; font-size: 10px; font-weight: 700; padding: 3px 8px; margin-top: 4px; display: inline-block; }
+
+/* QUIZ MODAL */
+.quiz-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  display: none; align-items: flex-end;
+  z-index: 100;
+}
+.quiz-overlay.show { display: flex; }
+.quiz-sheet {
+  background: var(--surface);
+  border-radius: 28px 28px 0 0;
+  padding: 24px 20px 32px;
+  width: 100%;
+  animation: slideUp 0.3s ease;
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.quiz-drag { width: 40px; height: 4px; background: var(--border); border-radius: 2px; margin: 0 auto 20px; }
+.quiz-title { font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.quiz-question { font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 20px; line-height: 1.4; }
+.quiz-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.quiz-option {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 16px;
+  font-size: 13px; font-weight: 600; color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: left;
+}
+.quiz-option:hover { border-color: var(--ugm-blue); background: #EEF2FF; color: var(--ugm-blue); }
+.quiz-option.correct { border-color: var(--green); background: #ECFDF5; color: #065F46; }
+.quiz-option.wrong { border-color: var(--red); background: #FFF1F2; color: #991B1B; }
+.quiz-option:disabled { cursor: default; }
+.quiz-counter { font-size: 11px; color: var(--text-muted); text-align: center; }
+
+/* ── KONTRIBUSI PAGE ── */
+.kontrib-hero {
+  background: linear-gradient(135deg, var(--ugm-gold), #b07a1a);
+  padding: 20px;
+  flex-shrink: 0;
+}
+.kontrib-hero h2 { font-size: 22px; font-weight: 800; color: white; letter-spacing: -0.5px; }
+.kontrib-hero p { font-size: 12px; color: rgba(255,255,255,0.85); margin-top: 4px; }
+
+.kontrib-body { padding: 16px; }
+.write-card {
+  background: var(--surface);
+  border: 2px dashed var(--ugm-gold);
+  border-radius: 20px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.write-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.write-card-header span { font-size: 24px; }
+.write-card-header div h4 { font-size: 13px; font-weight: 800; color: var(--ugm-blue); }
+.write-card-header div p { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+.kontrib-textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 12px; color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  height: 80px; resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.kontrib-textarea:focus { border-color: var(--ugm-gold); }
+.char-count { font-size: 10px; color: var(--text-muted); text-align: right; margin-top: 4px; margin-bottom: 10px; }
+
+.feed-title { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+.feed-item {
+  background: var(--surface);
+  border-radius: 16px;
+  border: 1.5px solid var(--border);
+  padding: 14px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.feed-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.feed-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; color: white;
+  flex-shrink: 0;
+}
+.feed-name { font-size: 12px; font-weight: 700; color: var(--text); }
+.feed-prodi { font-size: 10px; color: var(--text-muted); }
+.feed-text { font-size: 12px; color: var(--text); line-height: 1.6; }
+.feed-heart { display: flex; align-items: center; gap: 4px; margin-top: 8px; }
+.heart-btn { background: none; border: none; cursor: pointer; font-size: 16px; padding: 0; }
+.heart-count { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+/* ── ABSENSI PAGE ── */
+.absen-hero {
+  background: linear-gradient(135deg, var(--ugm-blue), var(--ugm-blue-light));
+  padding: 20px;
+  flex-shrink: 0;
+}
+.absen-hero h2 { font-size: 22px; font-weight: 800; color: white; }
+.absen-hero p { font-size: 12px; color: rgba(255,255,255,0.8); margin-top: 4px; }
+
+.absen-body { padding: 16px; }
+.absen-status-card {
+  background: var(--surface);
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+.absen-status-icon { font-size: 48px; margin-bottom: 12px; }
+.absen-status-label { font-size: 18px; font-weight: 800; color: var(--text); }
+.absen-status-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.absen-time { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--ugm-blue); font-weight: 700; margin-top: 8px; }
+
+.gugus-members { }
+.member-item {
+  background: var(--surface);
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 12px;
+}
+.member-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800; color: white;
+  flex-shrink: 0;
+}
+.member-name { font-size: 13px; font-weight: 700; color: var(--text); flex: 1; }
+.member-prodi { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+.member-status { font-size: 12px; flex-shrink: 0; }
+
+/* BOTTOM NAV */
+.bottom-nav {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  padding: 10px 0 16px;
+  flex-shrink: 0;
+}
+.nav-item {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  cursor: pointer; padding: 4px 0;
+  transition: all 0.15s;
+}
+.nav-item:active { transform: scale(0.9); }
+.nav-icon-wrap {
+  width: 36px; height: 36px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  transition: all 0.2s;
+}
+.nav-item.active .nav-icon-wrap { background: #EEF2FF; }
+.nav-label { font-size: 9px; font-weight: 600; color: var(--text-muted); }
+.nav-item.active .nav-label { color: var(--ugm-blue); font-weight: 700; }
+
+/* TOAST */
+.toast {
+  position: absolute;
+  bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--text);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 20px;
+  font-size: 12px; font-weight: 600;
+  opacity: 0; transition: all 0.3s;
+  white-space: nowrap;
+  z-index: 200;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="device">
+  <div class="screen" id="app">
+
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+      <span class="time" id="clock">09:41</span>
+      <div class="icons">
+        <span>📶</span>
+        <span>🔋</span>
+      </div>
+    </div>
+
+    <!-- ══════════════ HOME PAGE ══════════════ -->
+    <div class="page active" id="page-home">
+      <div class="home-hero">
+        <div class="hero-top">
+          <div>
+            <div class="hero-greeting">Selamat pagi,</div>
+            <div class="hero-name">Gauza Faliha 👋</div>
+          </div>
+          <div class="hero-avatar">G</div>
+        </div>
+        <div class="hero-badge">📅 PIONIR Gadjah Mada · Hari ke-1</div>
+      </div>
+
+      <div class="scroll-content">
+        <div class="home-body">
+
+          <!-- Health alert -->
+          <div class="health-alert warn" onclick="navigate('screening')">
+            <div class="alert-icon">⚠️</div>
+            <div class="alert-text">
+              <h4>Screening Belum Diisi!</h4>
+              <p>Isi laporan kesehatanmu sekarang</p>
+            </div>
+            <div class="alert-arrow">›</div>
+          </div>
+
+          <div class="section-title">Menu Utama</div>
+          <div class="menu-grid">
+            <div class="menu-card" onclick="navigate('screening')">
+              <div class="menu-icon" style="background:#ECFDF5;">🏥</div>
+              <h4>Screening Kesehatan</h4>
+              <p>Isi form harian</p>
+            </div>
+            <div class="menu-card" onclick="navigate('absensi')">
+              <div class="menu-icon" style="background:#EEF2FF;">✅</div>
+              <h4>Absensi Gugus</h4>
+              <p>Check-in hari ini</p>
+            </div>
+            <div class="menu-card" onclick="navigate('games')">
+              <div class="menu-icon" style="background:#F5F3FF;">🎮</div>
+              <h4>Mini Games</h4>
+              <p>Kuis & tantangan UGM</p>
+            </div>
+            <div class="menu-card" onclick="navigate('kontribusi')">
+              <div class="menu-icon" style="background:#FFFBEB;">💌</div>
+              <h4>Jejak Kontribusi</h4>
+              <p>Tuliskan mimpimu</p>
+            </div>
+          </div>
+
+          <div class="section-title">Rundown Hari Ini</div>
+          <div class="rundown-card">
+            <div class="rundown-header">
+              <h3>📋 4 Agustus 2026</h3>
+              <span class="rundown-see-all">Lihat semua</span>
+            </div>
+            <div class="rundown-item now">
+              <div class="rundown-time">07.00</div>
+              <div class="rundown-info">
+                <h5>Upacara Pembukaan PIONIR</h5>
+                <p>Lapangan Pancasila UGM</p>
+              </div>
+              <div class="now-badge">SEKARANG</div>
+            </div>
+            <div class="rundown-item">
+              <div class="rundown-time">10.45</div>
+              <div class="rundown-info">
+                <h5>Sapa Co-fasilitator</h5>
+                <p>Ruang Kelas</p>
+              </div>
+            </div>
+            <div class="rundown-item">
+              <div class="rundown-time">11.15</div>
+              <div class="rundown-info">
+                <h5>Sesi 1A: Note Taking</h5>
+                <p>Ruang Kelas</p>
+              </div>
+            </div>
+            <div class="rundown-item">
+              <div class="rundown-time">12.00</div>
+              <div class="rundown-info">
+                <h5>Ibadah dan Istirahat</h5>
+                <p>Area Fakultas/Sekolah</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <div class="nav-item active" onclick="navigate('home')">
+          <div class="nav-icon-wrap">🏠</div>
+          <span class="nav-label">Beranda</span>
+        </div>
+        <div class="nav-item" onclick="navigate('games')">
+          <div class="nav-icon-wrap">🎮</div>
+          <span class="nav-label">Games</span>
+        </div>
+        <div class="nav-item" onclick="navigate('kontribusi')">
+          <div class="nav-icon-wrap">💌</div>
+          <span class="nav-label">Kontribusi</span>
+        </div>
+        <div class="nav-item" onclick="navigate('absensi')">
+          <div class="nav-icon-wrap">✅</div>
+          <span class="nav-label">Absensi</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ SCREENING PAGE ══════════════ -->
+    <div class="page" id="page-screening">
+      <div class="page-header">
+        <div class="back-btn" onclick="navigate('home')">←</div>
+        <div>
+          <div class="page-title">Screening Kesehatan</div>
+          <div class="page-subtitle">Laporan harian wajib diisi sebelum kegiatan</div>
+        </div>
+      </div>
+
+      <div class="scroll-content">
+        <div class="screening-hero">
+          <div class="screening-hero-icon">🏥</div>
+          <div>
+            <h3>Cek Kondisimu Dulu!</h3>
+            <p>Data akan dikirim ke panitia secara real-time</p>
+          </div>
+        </div>
+
+        <!-- Success state (hidden by default) -->
+        <div class="success-card" id="screening-success">
+          <div class="s-icon">✅</div>
+          <h3>Laporan Terkirim!</h3>
+          <p>Data kesehatanmu sudah diterima panitia.<br>Tetap jaga kondisi dan semangat PIONIR!</p>
+        </div>
+
+        <div class="form-section" id="screening-form">
+          <div class="form-group">
+            <label class="form-label">🌡️ Suhu Tubuh</label>
+            <div class="temp-card">
+              <div>
+                <div class="temp-value" id="temp-val">36.5°</div>
+                <div class="temp-status" id="temp-status">Normal ✓</div>
+                <div class="temp-hint">Ketuk ± untuk ubah</div>
+              </div>
+              <div class="temp-controls">
+                <button class="temp-btn" onclick="changeTemp(1)">+</button>
+                <button class="temp-btn" onclick="changeTemp(-1)">−</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">😊 Kondisi Hari Ini</label>
+            <div class="chips-row" id="kondisi-chips">
+              <div class="chip active" onclick="selectChip(this, 'kondisi')">😊 Sehat</div>
+              <div class="chip" onclick="selectChip(this, 'kondisi')">🤒 Kurang Sehat</div>
+              <div class="chip" onclick="selectChip(this, 'kondisi')">😴 Lelah</div>
+              <div class="chip" onclick="selectChip(this, 'kondisi')">🤧 Flu/Batuk</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">👥 Gugus</label>
+            <div class="gugus-select">
+              <span>🦅 Gugus Rajawali — Kelompok 12</span>
+              <span style="color:var(--text-muted);">›</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">📝 Status Kehadiran</label>
+            <div class="chips-row" id="hadir-chips">
+              <div class="chip active" onclick="selectChip(this, 'hadir')">✅ Hadir</div>
+              <div class="chip" onclick="selectChip(this, 'hadir')">🏥 Izin Sakit</div>
+              <div class="chip" onclick="selectChip(this, 'hadir')">📋 Izin Lain</div>
+            </div>
+          </div>
+
+          <button class="submit-btn" onclick="submitScreening()">
+            <span>Kirim Laporan Kesehatan</span><span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ GAMES PAGE ══════════════ -->
+    <div class="page" id="page-games">
+      <div class="games-hero">
+        <h2>🎮 Mini Games UGM</h2>
+        <p>Kenali UGM sambil kumpulkan poin!</p>
+        <div style="margin-top:12px;">
+          <div class="xp-label">
+            <span>Level 3 — Gamada Muda</span>
+            <strong id="xp-display">320 XP</strong>
+          </div>
+          <div class="xp-bar-wrap">
+            <div class="xp-bar" id="xp-bar"></div>
+          </div>
+          <div class="xp-label" style="margin-top:4px;">
+            <span></span>
+            <span>Target: 500 XP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-content">
+        <div class="games-body">
+          <div class="game-card" onclick="startQuiz('ikon')">
+            <div class="game-icon" style="background:#EEF2FF;">🏛️</div>
+            <div class="game-info">
+              <h4>Tebak Ikon Kampus</h4>
+              <p>Kenali gedung-gedung bersejarah UGM</p>
+              <div class="game-progress">
+                <div class="prog-bar"><div class="prog-fill" style="width:70%;background:var(--ugm-blue);"></div></div>
+                <div class="prog-label">7/10 soal selesai</div>
+              </div>
+            </div>
+            <div class="game-pts">
+              <div class="pts-val">+100</div>
+              <div class="pts-label">XP</div>
+            </div>
+          </div>
+
+          <div class="game-card" onclick="startQuiz('fakultas')">
+            <div class="game-icon" style="background:#ECFDF5;">📚</div>
+            <div class="game-info">
+              <h4>Kuis Fakultas UGM</h4>
+              <p>Tahu berapa fakultas di UGM?</p>
+              <div class="game-progress">
+                <div class="prog-bar"><div class="prog-fill" style="width:0%;background:var(--green);"></div></div>
+                <div class="prog-label">Belum dimulai</div>
+              </div>
+            </div>
+            <div class="game-pts">
+              <div class="pts-val">+150</div>
+              <div class="pts-label">XP</div>
+            </div>
+          </div>
+
+          <div class="game-card" onclick="startQuiz('peta')">
+            <div class="game-icon" style="background:#FFFBEB;">🗺️</div>
+            <div class="game-info">
+              <h4>Peta Buta UGM</h4>
+              <p>Di mana letak Balairung?</p>
+              <div class="game-progress">
+                <div class="prog-bar"><div class="prog-fill" style="width:0%;background:var(--amber);"></div></div>
+                <div class="prog-label">Belum dimulai</div>
+              </div>
+            </div>
+            <div class="game-pts">
+              <div class="pts-val">+200</div>
+              <div class="pts-label">XP</div>
+            </div>
+          </div>
+
+          <div class="game-card">
+            <div class="game-icon" style="background:#ECFDF5;">🏆</div>
+            <div class="game-info">
+              <h4>Tebak Ikon Kampus</h4>
+              <p>Selesai! Keren banget!</p>
+              <div class="game-progress">
+                <div class="prog-bar"><div class="prog-fill" style="width:100%;background:var(--green);"></div></div>
+                <div class="done-badge">✓ Selesai +100 XP</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="navigate('home')">
+          <div class="nav-icon-wrap">🏠</div>
+          <span class="nav-label">Beranda</span>
+        </div>
+        <div class="nav-item active" onclick="navigate('games')">
+          <div class="nav-icon-wrap">🎮</div>
+          <span class="nav-label">Games</span>
+        </div>
+        <div class="nav-item" onclick="navigate('kontribusi')">
+          <div class="nav-icon-wrap">💌</div>
+          <span class="nav-label">Kontribusi</span>
+        </div>
+        <div class="nav-item" onclick="navigate('absensi')">
+          <div class="nav-icon-wrap">✅</div>
+          <span class="nav-label">Absensi</span>
+        </div>
+      </div>
+
+      <!-- QUIZ MODAL -->
+      <div class="quiz-overlay" id="quiz-modal">
+        <div class="quiz-sheet">
+          <div class="quiz-drag"></div>
+          <div class="quiz-title" id="quiz-category">Tebak Ikon Kampus</div>
+          <div class="quiz-question" id="quiz-question">Gedung ini adalah pusat administrasi UGM yang terkenal. Apa namanya?</div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-counter" id="quiz-counter">Soal 1 dari 5</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ KONTRIBUSI PAGE ══════════════ -->
+    <div class="page" id="page-kontribusi">
+      <div class="kontrib-hero">
+        <h2>💌 Jejak Kontribusi</h2>
+        <p>Tuliskan satu kontribusimu untuk Indonesia. Akan kami kirimkan kembali saat semester 3.</p>
+      </div>
+
+      <div class="scroll-content">
+        <div class="kontrib-body">
+          <div class="write-card">
+            <div class="write-card-header">
+              <span>✍️</span>
+              <div>
+                <h4>Tulis Kontribusimu</h4>
+                <p>Jujur, spesifik, dan dari hati</p>
+              </div>
+            </div>
+            <textarea class="kontrib-textarea" id="kontrib-text" placeholder="Saya ingin berkontribusi dengan..." oninput="updateCharCount()"></textarea>
+            <div class="char-count"><span id="char-count">0</span>/150 karakter</div>
+            <button class="submit-btn gold" onclick="submitKontribusi()">
+              <span>Simpan Jejak Kontribusi</span><span>💌</span>
+            </button>
+          </div>
+
+          <div class="feed-title">💬 Kontribusi Teman-Temanmu</div>
+
+          <div class="feed-item">
+            <div class="feed-top">
+              <div class="feed-avatar" style="background:linear-gradient(135deg,var(--ugm-blue),#2563EB);">R</div>
+              <div>
+                <div class="feed-name">Rizky Aditya</div>
+                <div class="feed-prodi">Kedokteran · Gugus Rajawali</div>
+              </div>
+            </div>
+            <div class="feed-text">"Saya ingin menjadi dokter yang melayani masyarakat di daerah terpencil Indonesia, khususnya Papua."</div>
+            <div class="feed-heart">
+              <button class="heart-btn" onclick="toggleHeart(this)">🤍</button>
+              <span class="heart-count">24</span>
+            </div>
+          </div>
+
+          <div class="feed-item">
+            <div class="feed-top">
+              <div class="feed-avatar" style="background:linear-gradient(135deg,var(--green),#059669);">S</div>
+              <div>
+                <div class="feed-name">Sari Widyastuti</div>
+                <div class="feed-prodi">Teknik Sipil · Gugus Garuda</div>
+              </div>
+            </div>
+            <div class="feed-text">"Merancang infrastruktur yang inklusif dan berkelanjutan untuk seluruh lapisan masyarakat Indonesia."</div>
+            <div class="feed-heart">
+              <button class="heart-btn" onclick="toggleHeart(this)">🤍</button>
+              <span class="heart-count">18</span>
+            </div>
+          </div>
+
+          <div class="feed-item">
+            <div class="feed-top">
+              <div class="feed-avatar" style="background:linear-gradient(135deg,var(--purple),#5B21B6);">A</div>
+              <div>
+                <div class="feed-name">Ahmad Fauzan</div>
+                <div class="feed-prodi">Filsafat · Gugus Cendrawasih</div>
+              </div>
+            </div>
+            <div class="feed-text">"Mendidik generasi muda untuk berpikir kritis dan bertindak berdasarkan nilai-nilai kemanusiaan."</div>
+            <div class="feed-heart">
+              <button class="heart-btn" onclick="toggleHeart(this)">🤍</button>
+              <span class="heart-count">31</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="navigate('home')">
+          <div class="nav-icon-wrap">🏠</div>
+          <span class="nav-label">Beranda</span>
+        </div>
+        <div class="nav-item" onclick="navigate('games')">
+          <div class="nav-icon-wrap">🎮</div>
+          <span class="nav-label">Games</span>
+        </div>
+        <div class="nav-item active" onclick="navigate('kontribusi')">
+          <div class="nav-icon-wrap">💌</div>
+          <span class="nav-label">Kontribusi</span>
+        </div>
+        <div class="nav-item" onclick="navigate('absensi')">
+          <div class="nav-icon-wrap">✅</div>
+          <span class="nav-label">Absensi</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ ABSENSI PAGE ══════════════ -->
+    <div class="page" id="page-absensi">
+      <div class="absen-hero">
+        <h2>✅ Absensi Gugus</h2>
+        <p>Rajawali · Kelompok 12 · Hari ke-1</p>
+      </div>
+
+      <div class="scroll-content">
+        <div class="absen-body">
+          <div class="absen-status-card">
+            <div class="absen-status-icon" id="absen-icon">⏳</div>
+            <div class="absen-status-label" id="absen-label">Belum Check-in</div>
+            <div class="absen-status-sub" id="absen-sub">Tap tombol di bawah untuk absen</div>
+            <div class="absen-time" id="absen-time"></div>
+          </div>
+
+          <button class="submit-btn blue" id="absen-btn" onclick="doAbsensi()" style="margin-bottom:20px;">
+            <span>📍 Check-in Sekarang</span>
+          </button>
+
+          <div class="section-title" style="padding:0;margin-bottom:12px;">Anggota Gugus Rajawali</div>
+          <div class="gugus-members">
+            <div class="member-item">
+              <div class="member-avatar" style="background:linear-gradient(135deg,var(--ugm-blue),#2563EB);">G</div>
+              <div style="flex:1;">
+                <div class="member-name">Muhammad Gauza Faliha</div>
+                <div class="member-prodi">Ilmu Komputer · FMIPA</div>
+              </div>
+              <div class="member-status" id="my-status">⏳</div>
+            </div>
+            <div class="member-item">
+              <div class="member-avatar" style="background:linear-gradient(135deg,var(--green),#059669);">R</div>
+              <div style="flex:1;">
+                <div class="member-name">Rizky Aditya Pratama</div>
+                <div class="member-prodi">Kedokteran · FK-KMK</div>
+              </div>
+              <div class="member-status">✅</div>
+            </div>
+            <div class="member-item">
+              <div class="member-avatar" style="background:linear-gradient(135deg,var(--purple),#5B21B6);">S</div>
+              <div style="flex:1;">
+                <div class="member-name">Sari Widyastuti</div>
+                <div class="member-prodi">Teknik Sipil · FT</div>
+              </div>
+              <div class="member-status">✅</div>
+            </div>
+            <div class="member-item">
+              <div class="member-avatar" style="background:linear-gradient(135deg,var(--amber),#D97706);">A</div>
+              <div style="flex:1;">
+                <div class="member-name">Ahmad Fauzan</div>
+                <div class="member-prodi">Filsafat · FIB</div>
+              </div>
+              <div class="member-status">🏥</div>
+            </div>
+            <div class="member-item">
+              <div class="member-avatar" style="background:linear-gradient(135deg,var(--red),#DC2626);">D</div>
+              <div style="flex:1;">
+                <div class="member-name">Dinda Maharani</div>
+                <div class="member-prodi">Psikologi · Fak. Psikologi</div>
+              </div>
+              <div class="member-status">⏳</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="navigate('home')">
+          <div class="nav-icon-wrap">🏠</div>
+          <span class="nav-label">Beranda</span>
+        </div>
+        <div class="nav-item" onclick="navigate('games')">
+          <div class="nav-icon-wrap">🎮</div>
+          <span class="nav-label">Games</span>
+        </div>
+        <div class="nav-item" onclick="navigate('kontribusi')">
+          <div class="nav-icon-wrap">💌</div>
+          <span class="nav-label">Kontribusi</span>
+        </div>
+        <div class="nav-item active" onclick="navigate('absensi')">
+          <div class="nav-icon-wrap">✅</div>
+          <span class="nav-label">Absensi</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+  </div><!-- /screen -->
+</div><!-- /device -->
+
+<script>
+// ── CLOCK ──
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  document.getElementById('clock').textContent = h + ':' + m;
+}
+updateClock(); setInterval(updateClock, 1000);
+
+// ── NAVIGATION ──
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  // scroll to top
+  const sc = document.querySelector('#page-' + page + ' .scroll-content');
+  if (sc) sc.scrollTop = 0;
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── TEMPERATURE ──
+let temp = 36.5;
+function changeTemp(delta) {
+  temp = Math.round((temp + delta * 0.1) * 10) / 10;
+  temp = Math.max(35.0, Math.min(40.0, temp));
+  document.getElementById('temp-val').textContent = temp.toFixed(1) + '°';
+  const status = document.getElementById('temp-status');
+  if (temp <= 37.5) {
+    status.textContent = 'Normal ✓';
+    status.style.color = 'var(--green)';
+  } else if (temp <= 38.0) {
+    status.textContent = 'Subfebris ⚠️';
+    status.style.color = 'var(--amber)';
+  } else {
+    status.textContent = 'Demam ⚠️';
+    status.style.color = 'var(--red)';
+  }
+}
+
+// ── CHIP SELECT ──
+function selectChip(el, group) {
+  el.closest('.chips-row').querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── SCREENING SUBMIT ──
+function submitScreening() {
+  document.getElementById('screening-form').style.display = 'none';
+  document.getElementById('screening-success').classList.add('show');
+  // Update home alert
+  const alert = document.querySelector('.health-alert');
+  alert.className = 'health-alert';
+  alert.querySelector('.alert-icon').textContent = '✅';
+  alert.querySelector('h4').textContent = 'Screening Sudah Diisi!';
+  alert.querySelector('p').textContent = 'Kondisimu: Sehat — Suhu ' + temp.toFixed(1) + '°C';
+  showToast('✅ Laporan kesehatan terkirim!');
+}
+
+// ── ABSENSI ──
+let absenDone = false;
+function doAbsensi() {
+  if (absenDone) return;
+  absenDone = true;
+  const now = new Date();
+  const time = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+  document.getElementById('absen-icon').textContent = '✅';
+  document.getElementById('absen-label').textContent = 'Sudah Check-in!';
+  document.getElementById('absen-sub').textContent = 'Kehadiranmu telah tercatat oleh panitia';
+  document.getElementById('absen-time').textContent = '🕐 ' + time + ' WIB';
+  document.getElementById('my-status').textContent = '✅';
+  const btn = document.getElementById('absen-btn');
+  btn.innerHTML = '<span>✅ Sudah Check-in</span>';
+  btn.style.opacity = '0.6';
+  showToast('✅ Absensi berhasil tercatat!');
+}
+
+// ── KONTRIBUSI ──
+function updateCharCount() {
+  const val = document.getElementById('kontrib-text').value;
+  document.getElementById('char-count').textContent = val.length;
+}
+
+function submitKontribusi() {
+  const text = document.getElementById('kontrib-text').value.trim();
+  if (!text) { showToast('⚠️ Tulis kontribusimu dulu!'); return; }
+  if (text.length < 10) { showToast('⚠️ Terlalu singkat, ceritakan lebih!'); return; }
+
+  // Add to feed
+  const feed = document.querySelector('.kontrib-body');
+  const newItem = document.createElement('div');
+  newItem.className = 'feed-item';
+  newItem.innerHTML = `
+    <div class="feed-top">
+      <div class="feed-avatar" style="background:linear-gradient(135deg,var(--ugm-gold),#b07a1a);">G</div>
+      <div>
+        <div class="feed-name">Muhammad Gauza Faliha <span style="font-size:9px;background:#EEF2FF;color:var(--ugm-blue);padding:2px 6px;border-radius:8px;margin-left:4px;">Kamu</span></div>
+        <div class="feed-prodi">Ilmu Komputer · FMIPA</div>
+      </div>
+    </div>
+    <div class="feed-text">"${text}"</div>
+    <div class="feed-heart">
+      <button class="heart-btn" onclick="toggleHeart(this)">❤️</button>
+      <span class="heart-count">1</span>
+    </div>
+  `;
+  feed.insertBefore(newItem, feed.querySelector('.feed-title').nextSibling);
+  document.getElementById('kontrib-text').value = '';
+  updateCharCount();
+  showToast('💌 Kontribusimu tersimpan!');
+}
+
+function toggleHeart(btn) {
+  const count = btn.nextElementSibling;
+  if (btn.textContent === '🤍') {
+    btn.textContent = '❤️';
+    count.textContent = parseInt(count.textContent) + 1;
+  } else {
+    btn.textContent = '🤍';
+    count.textContent = parseInt(count.textContent) - 1;
+  }
+}
+
+// ── QUIZ ──
+const quizData = {
+  ikon: [
+    { q: 'Gedung pusat administrasi dan simbol utama UGM adalah...', opts: ['Balairung', 'Grha Sabha Pramana', 'Gedung Pusat UGM', 'Fisipol'], ans: 2 },
+    { q: 'Auditorium besar UGM yang sering digunakan untuk wisuda dan acara besar adalah...', opts: ['Balairung', 'Grha Sabha Pramana', 'Rotunda', 'PKKH'], ans: 1 },
+    { q: 'Lapangan utama di pusat kampus UGM dinamakan...', opts: ['Lapangan Rektorat', 'Lapangan Pancasila', 'Lapangan Bhineka', 'Lapangan Bulaksumur'], ans: 1 },
+  ],
+  fakultas: [
+    { q: 'Berapa jumlah fakultas yang dimiliki UGM saat ini?', opts: ['14 Fakultas', '16 Fakultas', '18 Fakultas', '20 Fakultas'], ans: 1 },
+    { q: 'Fakultas tertua di UGM adalah...', opts: ['Fakultas Teknik', 'Fakultas Hukum', 'Fakultas Kedokteran', 'Fakultas MIPA'], ans: 1 },
+    { q: 'FMIPA UGM memiliki berapa departemen?', opts: ['4 Departemen', '5 Departemen', '6 Departemen', '7 Departemen'], ans: 1 },
+  ],
+  peta: [
+    { q: 'Perpustakaan pusat UGM dikenal dengan nama...', opts: ['Library Center UGM', 'Perpustakaan Bulaksumur', 'UGM Library', 'Perpus Pusat UGM'], ans: 3 },
+    { q: 'Kantin besar yang terkenal di UGM dekat Fakultas Teknik biasa disebut...', opts: ['Kantin Selatan', 'MM UGM', 'Kantin Bonbin', 'Food Court Teknik'], ans: 2 },
+  ]
+};
+
+let currentQuiz = null;
+let currentQ = 0;
+let answered = false;
+let xp = 320;
+
+function startQuiz(type) {
+  currentQuiz = quizData[type];
+  currentQ = 0;
+  answered = false;
+  showQuestion();
+  document.getElementById('quiz-modal').classList.add('show');
+  const labels = { ikon: '🏛️ Tebak Ikon Kampus', fakultas: '📚 Kuis Fakultas', peta: '🗺️ Peta UGM' };
+  document.getElementById('quiz-category').textContent = labels[type];
+}
+
+function showQuestion() {
+  if (currentQ >= currentQuiz.length) {
+    // Done
+    document.getElementById('quiz-question').textContent = '🎉 Selesai! Kamu mendapat +50 XP!';
+    document.getElementById('quiz-options').innerHTML = '<button class="submit-btn" onclick="closeQuiz()" style="margin-top:8px;">Tutup ✕</button>';
+    document.getElementById('quiz-counter').textContent = '';
+    addXP(50);
+    return;
+  }
+  const q = currentQuiz[currentQ];
+  document.getElementById('quiz-question').textContent = q.q;
+  document.getElementById('quiz-counter').textContent = 'Soal ' + (currentQ+1) + ' dari ' + currentQuiz.length;
+  answered = false;
+  const opts = document.getElementById('quiz-options');
+  opts.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = opt;
+    btn.onclick = () => answerQuiz(btn, i, q.ans);
+    opts.appendChild(btn);
+  });
+}
+
+function answerQuiz(btn, idx, correct) {
+  if (answered) return;
+  answered = true;
+  const opts = document.querySelectorAll('.quiz-option');
+  opts[correct].classList.add('correct');
+  if (idx !== correct) { btn.classList.add('wrong'); }
+  else { addXP(20); showToast('+20 XP! Benar! 🎉'); }
+  setTimeout(() => { currentQ++; showQuestion(); }, 1200);
+}
+
+function closeQuiz() {
+  document.getElementById('quiz-modal').classList.remove('show');
+}
+
+function addXP(amount) {
+  xp += amount;
+  document.getElementById('xp-display').textContent = xp + ' XP';
+  const pct = Math.min((xp / 500) * 100, 100);
+  document.getElementById('xp-bar').style.width = pct + '%';
+}
+
+// Close quiz on overlay click
+document.getElementById('quiz-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeQuiz();
+});
+</script>
+</body>
+</html>
